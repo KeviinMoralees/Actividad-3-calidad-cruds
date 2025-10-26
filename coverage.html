@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>api: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">crud-usuarios/cmd/api/main.go (0.0%)</option>
+				
+				<option value="file1">crud-usuarios/internal/domain/usecases/subject_usecase.go (100.0%)</option>
+				
+				<option value="file2">crud-usuarios/internal/domain/usecases/user_usecase.go (100.0%)</option>
+				
+				<option value="file3">crud-usuarios/internal/infrastructure/repository/subject_repository.go (100.0%)</option>
+				
+				<option value="file4">crud-usuarios/internal/infrastructure/repository/user_repository.go (100.0%)</option>
+				
+				<option value="file5">crud-usuarios/internal/services/rest/handler.go (0.0%)</option>
+				
+				<option value="file6">crud-usuarios/internal/services/rest/handlers/hello_handler.go (100.0%)</option>
+				
+				<option value="file7">crud-usuarios/internal/services/rest/handlers/subject_handler.go (100.0%)</option>
+				
+				<option value="file8">crud-usuarios/internal/services/rest/handlers/user_handler.go (100.0%)</option>
+				
+				<option value="file9">crud-usuarios/internal/services/rest/routes/routes.go (0.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">no coverage</span>
+				<span class="cov1">low coverage</span>
+				<span class="cov2">*</span>
+				<span class="cov3">*</span>
+				<span class="cov4">*</span>
+				<span class="cov5">*</span>
+				<span class="cov6">*</span>
+				<span class="cov7">*</span>
+				<span class="cov8">*</span>
+				<span class="cov9">*</span>
+				<span class="cov10">high coverage</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package main
+
+import (
+        "log"
+
+        "crud-usuarios/internal/services/rest"
+)
+
+func main() <span class="cov0" title="0">{
+        handler := rest.NewHandler()
+        
+        log.Println("Server starting on :8080")
+        if err := handler.GetRouter().Run(":8080"); err != nil </span><span class="cov0" title="0">{
+                log.Fatal("Failed to start server:", err)
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package usecases
+
+import (
+        "crud-usuarios/internal/domain/entities"
+        "crud-usuarios/internal/domain/gateway"
+)
+
+type SubjectUseCase struct {
+        subjectGateway gateway.SubjectGateway
+}
+
+func NewSubjectUseCase(subjectGateway gateway.SubjectGateway) *SubjectUseCase <span class="cov10" title="23">{
+        return &amp;SubjectUseCase{
+                subjectGateway: subjectGateway,
+        }
+}</span>
+
+func (uc *SubjectUseCase) GetAll() ([]entities.Subject, error) <span class="cov4" title="4">{
+        return uc.subjectGateway.GetAll()
+}</span>
+
+func (uc *SubjectUseCase) GetByID(id string) (*entities.Subject, error) <span class="cov6" title="7">{
+        return uc.subjectGateway.GetByID(id)
+}</span>
+
+func (uc *SubjectUseCase) Create(subject *entities.Subject) error <span class="cov4" title="4">{
+        return uc.subjectGateway.Create(subject)
+}</span>
+
+func (uc *SubjectUseCase) Update(subject *entities.Subject) error <span class="cov4" title="4">{
+        return uc.subjectGateway.Update(subject)
+}</span>
+
+func (uc *SubjectUseCase) Delete(id string) error <span class="cov4" title="4">{
+        return uc.subjectGateway.Delete(id)
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package usecases
+
+import (
+        "crud-usuarios/internal/domain/entities"
+        "crud-usuarios/internal/domain/gateway"
+)
+
+type UserUseCase struct {
+        userGateway gateway.UserGateway
+}
+
+func NewUserUseCase(userGateway gateway.UserGateway) *UserUseCase <span class="cov10" title="24">{
+        return &amp;UserUseCase{
+                userGateway: userGateway,
+        }
+}</span>
+
+func (uc *UserUseCase) GetAll() ([]entities.User, error) <span class="cov4" title="4">{
+        return uc.userGateway.GetAll()
+}</span>
+
+func (uc *UserUseCase) GetByID(id string) (*entities.User, error) <span class="cov6" title="7">{
+        return uc.userGateway.GetByID(id)
+}</span>
+
+func (uc *UserUseCase) Create(user *entities.User) error <span class="cov4" title="4">{
+        return uc.userGateway.Create(user)
+}</span>
+
+func (uc *UserUseCase) Update(user *entities.User) error <span class="cov4" title="4">{
+        return uc.userGateway.Update(user)
+}</span>
+
+func (uc *UserUseCase) Delete(id string) error <span class="cov4" title="4">{
+        return uc.userGateway.Delete(id)
+}</span>
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package repository
+
+import (
+        "crud-usuarios/internal/domain/entities"
+        "errors"
+        "time"
+)
+
+type SubjectRepository struct {
+        subjects []entities.Subject
+}
+
+func NewSubjectRepository() *SubjectRepository <span class="cov10" title="8">{
+        return &amp;SubjectRepository{
+                subjects: []entities.Subject{
+                        {
+                                ID:          "2d74f40213f4b6cb",
+                                Name:        "Matemáticas",
+                                Description: "Álgebra y cálculo diferencial",
+                                Credits:     4,
+                                CreatedAt:   time.Now().Add(-30 * 24 * time.Hour),
+                        },
+                        {
+                                ID:          "2d7xsA0x3cf4b123",
+                                Name:        "Programación",
+                                Description: "Fundamentos de programación en Go",
+                                Credits:     3,
+                                CreatedAt:   time.Now().Add(-20 * 24 * time.Hour),
+                        },
+                        {
+                                ID:          "2ddffasd3c2316cb",
+                                Name:        "Base de Datos",
+                                Description: "Diseño y gestión de bases de datos",
+                                Credits:     4,
+                                CreatedAt:   time.Now().Add(-15 * 24 * time.Hour),
+                        },
+                },
+        }
+}</span>
+
+func (r *SubjectRepository) GetAll() ([]entities.Subject, error) <span class="cov7" title="5">{
+        return r.subjects, nil
+}</span>
+
+func (r *SubjectRepository) GetByID(id string) (*entities.Subject, error) <span class="cov7" title="4">{
+        for _, subject := range r.subjects </span><span class="cov10" title="8">{
+                if subject.ID == id </span><span class="cov4" title="2">{
+                        return &amp;subject, nil
+                }</span>
+        }
+        <span class="cov4" title="2">return nil, errors.New("subject not found")</span>
+}
+
+func (r *SubjectRepository) Create(subject *entities.Subject) error <span class="cov1" title="1">{
+        r.subjects = append(r.subjects, *subject)
+        return nil
+}</span>
+
+func (r *SubjectRepository) Update(updatedSubject *entities.Subject) error <span class="cov4" title="2">{
+        for i, subject := range r.subjects </span><span class="cov7" title="5">{
+                if subject.ID == updatedSubject.ID </span><span class="cov1" title="1">{
+                        r.subjects[i] = *updatedSubject
+                        return nil
+                }</span>
+        }
+        <span class="cov1" title="1">return errors.New("subject not found")</span>
+}
+
+func (r *SubjectRepository) Delete(id string) error <span class="cov4" title="2">{
+        for i, subject := range r.subjects </span><span class="cov8" title="6">{
+                if subject.ID == id </span><span class="cov1" title="1">{
+                        r.subjects = append(r.subjects[:i], r.subjects[i+1:]...)
+                        return nil
+                }</span>
+        }
+        <span class="cov1" title="1">return errors.New("subject not found")</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package repository
+
+import (
+        "crud-usuarios/internal/domain/entities"
+        "errors"
+        "time"
+)
+
+type UserRepository struct {
+        users []entities.User
+}
+
+func NewUserRepository() *UserRepository <span class="cov10" title="8">{
+        return &amp;UserRepository{
+                users: []entities.User{
+                        {
+                                ID:        "2d7xsA0x3cf4asD23",
+                                Name:      "Juan Pérez",
+                                Email:     "juan@example.com",
+                                CreatedAt: time.Now().Add(-24 * time.Hour),
+                        },
+                        {
+                                ID:        "2d7xsAMkocf4as908",
+                                Name:      "María García",
+                                Email:     "maria@example.com",
+                                CreatedAt: time.Now().Add(-12 * time.Hour),
+                        },
+                        {
+                                ID:        "2d7xsAMkK8H4asD11",
+                                Name:      "Carlos López",
+                                Email:     "carlos@example.com",
+                                CreatedAt: time.Now().Add(-6 * time.Hour),
+                        },
+                },
+        }
+}</span>
+
+func (r *UserRepository) GetAll() ([]entities.User, error) <span class="cov7" title="5">{
+        return r.users, nil
+}</span>
+
+func (r *UserRepository) GetByID(id string) (*entities.User, error) <span class="cov7" title="4">{
+        for _, user := range r.users </span><span class="cov10" title="8">{
+                if user.ID == id </span><span class="cov4" title="2">{
+                        return &amp;user, nil
+                }</span>
+        }
+        <span class="cov4" title="2">return nil, errors.New("user not found")</span>
+}
+
+func (r *UserRepository) Create(user *entities.User) error <span class="cov1" title="1">{
+        r.users = append(r.users, *user)
+        return nil
+}</span>
+
+func (r *UserRepository) Update(updatedUser *entities.User) error <span class="cov4" title="2">{
+        for i, user := range r.users </span><span class="cov7" title="5">{
+                if user.ID == updatedUser.ID </span><span class="cov1" title="1">{
+                        r.users[i] = *updatedUser
+                        return nil
+                }</span>
+        }
+        <span class="cov1" title="1">return errors.New("user not found")</span>
+}
+
+func (r *UserRepository) Delete(id string) error <span class="cov4" title="2">{
+        for i, user := range r.users </span><span class="cov8" title="6">{
+                if user.ID == id </span><span class="cov1" title="1">{
+                        r.users = append(r.users[:i], r.users[i+1:]...)
+                        return nil
+                }</span>
+        }
+        <span class="cov1" title="1">return errors.New("user not found")</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package rest
+
+import (
+        "crud-usuarios/internal/domain/usecases"
+        "crud-usuarios/internal/infrastructure/repository"
+        "crud-usuarios/internal/services/rest/handlers"
+        "crud-usuarios/internal/services/rest/routes"
+
+        "github.com/gin-gonic/gin"
+)
+
+type Handler struct {
+        router *gin.Engine
+        routes *routes.Routes
+}
+
+func NewHandler() *Handler <span class="cov0" title="0">{
+        router := gin.Default()
+        
+        // Inicializar repositorios
+        userRepo := repository.NewUserRepository()
+        subjectRepo := repository.NewSubjectRepository()
+        
+        // Inicializar casos de uso
+        userUseCase := usecases.NewUserUseCase(userRepo)
+        subjectUseCase := usecases.NewSubjectUseCase(subjectRepo)
+        
+        // Inicializar handlers
+        helloHandler := handlers.NewHelloHandler()
+        userHandler := handlers.NewUserHandler(userUseCase)
+        subjectHandler := handlers.NewSubjectHandler(subjectUseCase)
+        
+        // Inicializar rutas
+        routesInstance := routes.NewRoutes(helloHandler, userHandler, subjectHandler)
+        
+        h := &amp;Handler{
+                router: router,
+                routes: routesInstance,
+        }
+        
+        // Configurar todas las rutas
+        h.setupRoutes()
+        
+        return h
+}</span>
+
+func (h *Handler) setupRoutes() <span class="cov0" title="0">{
+        h.routes.SetupRoutes(h.router)
+}</span>
+
+func (h *Handler) GetRouter() *gin.Engine <span class="cov0" title="0">{
+        return h.router
+}</span>
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package handlers
+
+import (
+        "github.com/gin-gonic/gin"
+)
+
+type HelloHandler struct{}
+
+func NewHelloHandler() *HelloHandler <span class="cov10" title="2">{
+        return &amp;HelloHandler{}
+}</span>
+
+func (h *HelloHandler) HandleHello(c *gin.Context) <span class="cov1" title="1">{
+        c.JSON(200, gin.H{
+                "message": "Hello",
+        })
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package handlers
+
+import (
+        "crud-usuarios/internal/domain/entities"
+        "crud-usuarios/internal/domain/usecases"
+        "crypto/rand"
+        "encoding/hex"
+        "net/http"
+        "time"
+
+        "github.com/gin-gonic/gin"
+)
+
+type SubjectHandler struct {
+        subjectUseCase *usecases.SubjectUseCase
+}
+
+func NewSubjectHandler(subjectUseCase *usecases.SubjectUseCase) *SubjectHandler <span class="cov10" title="13">{
+        return &amp;SubjectHandler{
+                subjectUseCase: subjectUseCase,
+        }
+}</span>
+
+func (h *SubjectHandler) GetSubjects(c *gin.Context) <span class="cov3" title="2">{
+        subjects, err := h.subjectUseCase.GetAll()
+        if err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusInternalServerError, gin.H{
+                        "error": "Failed to get subjects",
+                })
+                return
+        }</span>
+
+        <span class="cov1" title="1">c.JSON(http.StatusOK, gin.H{
+                "data": subjects,
+        })</span>
+}
+
+func (h *SubjectHandler) GetSubjectByID(c *gin.Context) <span class="cov3" title="2">{
+        id := c.Param("id")
+
+        subject, err := h.subjectUseCase.GetByID(id)
+        if err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusNotFound, gin.H{
+                        "error": "Subject not found",
+                })
+                return
+        }</span>
+
+        <span class="cov1" title="1">c.JSON(http.StatusOK, gin.H{
+                "data": subject,
+        })</span>
+}
+
+func (h *SubjectHandler) CreateSubject(c *gin.Context) <span class="cov4" title="3">{
+        var req struct {
+                Name        string `json:"name" binding:"required"`
+                Description string `json:"description"`
+                Credits     int    `json:"credits" binding:"required,min=1"`
+        }
+
+        if err := c.ShouldBindJSON(&amp;req); err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusBadRequest, gin.H{
+                        "error":   "Invalid request data",
+                        "details": err.Error(),
+                })
+                return
+        }</span>
+
+        // Generate ID
+        <span class="cov3" title="2">idBytes := make([]byte, 8)
+        rand.Read(idBytes)
+        id := hex.EncodeToString(idBytes)
+
+        subject := &amp;entities.Subject{
+                ID:          id,
+                Name:        req.Name,
+                Description: req.Description,
+                Credits:     req.Credits,
+                CreatedAt:   time.Now(),
+        }
+
+        if err := h.subjectUseCase.Create(subject); err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusInternalServerError, gin.H{
+                        "error": "Failed to create subject",
+                })
+                return
+        }</span>
+
+        <span class="cov1" title="1">c.JSON(http.StatusCreated, gin.H{
+                "message": "Subject created successfully",
+                "data":    subject,
+        })</span>
+}
+
+func (h *SubjectHandler) UpdateSubject(c *gin.Context) <span class="cov5" title="4">{
+        id := c.Param("id")
+
+        var req struct {
+                Name        string `json:"name"`
+                Description string `json:"description"`
+                Credits     int    `json:"credits" binding:"omitempty,min=1"`
+        }
+
+        if err := c.ShouldBindJSON(&amp;req); err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusBadRequest, gin.H{
+                        "error":   "Invalid request data",
+                        "details": err.Error(),
+                })
+                return
+        }</span>
+
+        // Get existing subject
+        <span class="cov4" title="3">existingSubject, err := h.subjectUseCase.GetByID(id)
+        if err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusNotFound, gin.H{
+                        "error": "Subject not found",
+                })
+                return
+        }</span>
+
+        // Update fields if provided
+        <span class="cov3" title="2">if req.Name != "" </span><span class="cov3" title="2">{
+                existingSubject.Name = req.Name
+        }</span>
+        <span class="cov3" title="2">if req.Description != "" </span><span class="cov1" title="1">{
+                existingSubject.Description = req.Description
+        }</span>
+        <span class="cov3" title="2">if req.Credits &gt; 0 </span><span class="cov1" title="1">{
+                existingSubject.Credits = req.Credits
+        }</span>
+
+        <span class="cov3" title="2">if err := h.subjectUseCase.Update(existingSubject); err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusInternalServerError, gin.H{
+                        "error": "Failed to update subject",
+                })
+                return
+        }</span>
+
+        <span class="cov1" title="1">c.JSON(http.StatusOK, gin.H{
+                "message": "Subject updated successfully",
+                "data":    existingSubject,
+        })</span>
+}
+
+func (h *SubjectHandler) DeleteSubject(c *gin.Context) <span class="cov3" title="2">{
+        id := c.Param("id")
+
+        if err := h.subjectUseCase.Delete(id); err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusNotFound, gin.H{
+                        "error": "Subject not found",
+                })
+                return
+        }</span>
+
+        <span class="cov1" title="1">c.JSON(http.StatusOK, gin.H{
+                "message": "Subject deleted successfully",
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package handlers
+
+import (
+        "crud-usuarios/internal/domain/entities"
+        "crud-usuarios/internal/domain/usecases"
+        "crypto/rand"
+        "encoding/hex"
+        "net/http"
+        "time"
+
+        "github.com/gin-gonic/gin"
+)
+
+type UserHandler struct {
+        userUseCase *usecases.UserUseCase
+}
+
+func NewUserHandler(userUseCase *usecases.UserUseCase) *UserHandler <span class="cov10" title="14">{
+        return &amp;UserHandler{
+                userUseCase: userUseCase,
+        }
+}</span>
+
+func (h *UserHandler) GetUsers(c *gin.Context) <span class="cov3" title="2">{
+        users, err := h.userUseCase.GetAll()
+        if err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusInternalServerError, gin.H{
+                        "error": "Failed to get users",
+                })
+                return
+        }</span>
+
+        <span class="cov1" title="1">c.JSON(http.StatusOK, gin.H{
+                "data": users,
+        })</span>
+}
+
+func (h *UserHandler) GetUserByID(c *gin.Context) <span class="cov3" title="2">{
+        id := c.Param("id")
+        
+        user, err := h.userUseCase.GetByID(id)
+        if err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusNotFound, gin.H{
+                        "error": "User not found",
+                })
+                return
+        }</span>
+
+        <span class="cov1" title="1">c.JSON(http.StatusOK, gin.H{
+                "data": user,
+        })</span>
+}
+
+func (h *UserHandler) CreateUser(c *gin.Context) <span class="cov5" title="4">{
+        var req struct {
+                Name  string `json:"name" binding:"required"`
+                Email string `json:"email" binding:"required,email"`
+        }
+
+        if err := c.ShouldBindJSON(&amp;req); err != nil </span><span class="cov3" title="2">{
+                c.JSON(http.StatusBadRequest, gin.H{
+                        "error": "Invalid request data",
+                        "details": err.Error(),
+                })
+                return
+        }</span>
+
+        // Generate ID
+        <span class="cov3" title="2">idBytes := make([]byte, 8)
+        rand.Read(idBytes)
+        id := hex.EncodeToString(idBytes)
+
+        user := &amp;entities.User{
+                ID:        id,
+                Name:      req.Name,
+                Email:     req.Email,
+                CreatedAt: time.Now(),
+        }
+
+        if err := h.userUseCase.Create(user); err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusInternalServerError, gin.H{
+                        "error": "Failed to create user",
+                })
+                return
+        }</span>
+
+        <span class="cov1" title="1">c.JSON(http.StatusCreated, gin.H{
+                "message": "User created successfully",
+                "data":    user,
+        })</span>
+}
+
+func (h *UserHandler) UpdateUser(c *gin.Context) <span class="cov5" title="4">{
+        id := c.Param("id")
+
+        var req struct {
+                Name  string `json:"name"`
+                Email string `json:"email"`
+        }
+
+        if err := c.ShouldBindJSON(&amp;req); err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusBadRequest, gin.H{
+                        "error": "Invalid request data",
+                        "details": err.Error(),
+                })
+                return
+        }</span>
+
+        // Get existing user
+        <span class="cov4" title="3">existingUser, err := h.userUseCase.GetByID(id)
+        if err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusNotFound, gin.H{
+                        "error": "User not found",
+                })
+                return
+        }</span>
+
+        // Update fields if provided
+        <span class="cov3" title="2">if req.Name != "" </span><span class="cov3" title="2">{
+                existingUser.Name = req.Name
+        }</span>
+        <span class="cov3" title="2">if req.Email != "" </span><span class="cov1" title="1">{
+                existingUser.Email = req.Email
+        }</span>
+
+        <span class="cov3" title="2">if err := h.userUseCase.Update(existingUser); err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusInternalServerError, gin.H{
+                        "error": "Failed to update user",
+                })
+                return
+        }</span>
+
+        <span class="cov1" title="1">c.JSON(http.StatusOK, gin.H{
+                "message": "User updated successfully",
+                "data":    existingUser,
+        })</span>
+}
+
+func (h *UserHandler) DeleteUser(c *gin.Context) <span class="cov3" title="2">{
+        id := c.Param("id")
+
+        if err := h.userUseCase.Delete(id); err != nil </span><span class="cov1" title="1">{
+                c.JSON(http.StatusNotFound, gin.H{
+                        "error": "User not found",
+                })
+                return
+        }</span>
+
+        <span class="cov1" title="1">c.JSON(http.StatusOK, gin.H{
+                "message": "User deleted successfully",
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package routes
+
+import (
+        "crud-usuarios/internal/services/rest/handlers"
+
+        "github.com/gin-gonic/gin"
+)
+
+type Routes struct {
+        helloHandler   *handlers.HelloHandler
+        userHandler    *handlers.UserHandler
+        subjectHandler *handlers.SubjectHandler
+}
+
+func NewRoutes(helloHandler *handlers.HelloHandler, userHandler *handlers.UserHandler, subjectHandler *handlers.SubjectHandler) *Routes <span class="cov0" title="0">{
+        return &amp;Routes{
+                helloHandler:   helloHandler,
+                userHandler:    userHandler,
+                subjectHandler: subjectHandler,
+        }
+}</span>
+
+func (r *Routes) SetupRoutes(router *gin.Engine) <span class="cov0" title="0">{
+        // Hello route
+        router.GET("/hello", r.helloHandler.HandleHello)
+        
+        // User routes
+        router.GET("/users", r.userHandler.GetUsers)
+        router.GET("/users/:id", r.userHandler.GetUserByID)
+        router.POST("/users", r.userHandler.CreateUser)
+        router.PUT("/users/:id", r.userHandler.UpdateUser)
+        router.DELETE("/users/:id", r.userHandler.DeleteUser)
+        
+        // Subject routes
+        router.GET("/subjects", r.subjectHandler.GetSubjects)
+        router.GET("/subjects/:id", r.subjectHandler.GetSubjectByID)
+        router.POST("/subjects", r.subjectHandler.CreateSubject)
+        router.PUT("/subjects/:id", r.subjectHandler.UpdateSubject)
+        router.DELETE("/subjects/:id", r.subjectHandler.DeleteSubject)
+}</span>
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
